@@ -12,8 +12,11 @@ export const ORG = 'AgenticWires';
 /** The repositories that the site shows first, in this order. */
 export const FEATURED = ['Orchestrate', 'SkillsReferences', 'ExpressiveCode'];
 
+/** The repositories that the list leaves out: the website and the organization's front page. */
+export const EXCLUDED = [ORG, '.github'];
+
 /** The storage key of the cache entry. Change the suffix when the shape of the entry changes. */
-export const CACHE_KEY = 'agenticwires.repos.v1';
+export const CACHE_KEY = 'agenticwires.repos.v2';
 
 /** The age in milliseconds that makes a cache entry expired. */
 export const CACHE_TTL_MS = 600000;
@@ -44,12 +47,13 @@ class ReposFetchError extends Error {
  *
  * @param {object} item One item of the GitHub repository list.
  * @returns {{ name: string, description: string, htmlUrl: string, pushedAt: string, featured: boolean } | null}
- *   The repository. Returns `null` when the item has no name. Returns `null` when `html_url` is not the URL of that name in the organization.
+ *   The repository. Returns `null` when the item has no name. Returns `null` when `html_url` is not the URL of that name in the organization. Returns `null` for a name in EXCLUDED.
  */
 export function normalizeRepo(item) {
   const name = item?.name;
   if (typeof name !== 'string' || name === '') return null;
   if (item.html_url !== `https://github.com/${ORG}/${name}`) return null;
+  if (EXCLUDED.some((x) => x.toLowerCase() === name.toLowerCase())) return null;
 
   return {
     name,

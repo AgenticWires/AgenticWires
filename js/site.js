@@ -86,6 +86,35 @@ if (heading && !calm.matches) {
   watch.observe(heading);
 }
 
+// ---- the plan pipeline: each step opens a short note. A mouse opens it on hover too; a tap or a key toggles it; Escape and a click outside close it.
+const nodes = [...document.querySelectorAll('.pl-node')];
+const popOf = (n) => document.getElementById(n.getAttribute('aria-controls'));
+function plShow(n, open) {
+  const pop = popOf(n);
+  n.setAttribute('aria-expanded', String(open));
+  pop.hidden = !open;
+  if (!open) return;
+  pop.style.setProperty('--sx', '0px');
+  const r = pop.getBoundingClientRect(), m = 12;
+  const dx = r.left < m ? m - r.left : r.right > innerWidth - m ? innerWidth - m - r.right : 0;
+  pop.style.setProperty('--sx', `${dx}px`);
+}
+const plClose = (except) => nodes.forEach((n) => { if (n !== except && n.getAttribute('aria-expanded') === 'true') plShow(n, false); });
+nodes.forEach((n) => {
+  n.addEventListener('click', () => { const open = n.getAttribute('aria-expanded') !== 'true'; plClose(n); plShow(n, open); });
+  n.parentElement.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { plClose(n); plShow(n, true); } });
+  n.parentElement.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') plShow(n, false); });
+});
+document.addEventListener('click', (e) => { if (!e.target.closest('.pl-step')) plClose(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') plClose(); });
+
+// ---- the comparison: its bars grow once, when it comes into view
+const cmp = $('[data-cmp]');
+if (cmp && !calm.matches) {
+  cmp.classList.add('is-pending');
+  new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { o.disconnect(); cmp.classList.remove('is-pending'); } }, { threshold: 0.35 }).observe(cmp);
+}
+
 // ---- the repository index, read live from GitHub (js/repos-data.js)
 const list = $('#repos'), status = $('#repos-status');
 const baked = JSON.parse($('#repos-baked').textContent);
@@ -116,3 +145,13 @@ status.textContent = (!result.repos.length ? 'GitHub lists no public repository 
 
 $('#year').textContent = `© ${new Date().getFullYear()} AgenticWires`;
 
+
+// ---- the ExpressiveCode card: the green lines write in once in view, and again each time the pointer enters the card
+const code = $('.repo-cards .ui-code');
+if (code && !calm.matches) {
+  code.querySelectorAll('.is-add').forEach((l, k) => l.style.setProperty('--k', k));
+  code.classList.add('is-armed');
+  const play = () => { code.classList.remove('is-play'); void code.offsetWidth; code.classList.add('is-play'); };
+  new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { o.disconnect(); play(); } }, { threshold: 0.6 }).observe(code);
+  code.closest('.card').addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') play(); });
+}

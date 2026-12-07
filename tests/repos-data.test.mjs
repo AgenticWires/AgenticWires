@@ -143,7 +143,7 @@ async function errorOf(promise) {
 test('the constants have the values of the contract', () => {
   assert.equal(ORG, 'AgenticWires');
   assert.deepEqual(FEATURED, ['Orchestrate', 'SkillsReferences', 'ExpressiveCode']);
-  assert.equal(CACHE_KEY, 'agenticwires.repos.v1');
+  assert.equal(CACHE_KEY, 'agenticwires.repos.v2');
   assert.equal(CACHE_TTL_MS, 600000);
 });
 
@@ -941,4 +941,10 @@ test('the module reads no global fetch and no global storage', async (t) => {
   assert.equal(live.source, 'live');
   assert.equal(fromFallback.source, 'fallback');
   assert.deepEqual(globalsUsed, []);
+});
+
+test('normalizeRepo leaves out the website and the front-page repository', () => {
+  assert.equal(normalizeRepo(githubItem('AgenticWires')), null);
+  assert.equal(normalizeRepo(githubItem('agenticwires')), null);
+  assert.equal(normalizeRepo(githubItem('.github')), null);
 });

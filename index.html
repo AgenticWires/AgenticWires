@@ -92,7 +92,7 @@
             </a>
             <a class="menu-card span-4" href="https://github.com/AgenticWires/SkillsReferences">
               <div class="panel" aria-hidden="true"><div class="stage stage--fade-br"><div class="at-corner fit" style="--fit-max:380px;--ax:16px;--ay:24px">
-                <div class="ui ui-panel ui-checks" data-ui="checklist" data-ui-still>
+                <div class="ui ui-panel ui-checks" data-ui-still>
                   <div class="ui-checks__head"><div class="ui-title">Skills: format</div></div>
                   <ul class="ui-checks__list">
                     <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Frontmatter holds only name, description, license, compatibility, metadata, allowed-tools.</span></li>
@@ -198,35 +198,39 @@
           <h3><a class="link" href="https://github.com/AgenticWires/Orchestrate">Orchestrate<span class="sr-only"> on GitHub</span></a></h3>
           <p>Create plans, orchestrate execution, save tokens.</p>
           <p>No model is hard-wired: a complexity tier on each definition lets any harness pick the cheapest model that fits the task.</p>
-          <div class="panel" role="img" aria-label="The agents folder of Orchestrate, fading out at the bottom: build-doctor, code-explorer, code-reviewer, codemod-runner, fixture-factory-generator, general-purpose, lint-static-analysis-fixer, phase-executor, refactoring-applier, refactoring-finder, security-auditor and test-runner, each with its complexity tier and its role."><div class="stage stage--fade-b"><div class="at-corner fit" style="--fit-max:380px;--ax:16px;--ay:24px"><div class="ui ui-panel ui-win ro" data-ui="window" data-ui-still data-open="none" data-work="none" data-done="none"><div class="ui-win__body"><div class="ui-win__main"><ul class="ui-win__rows">
-          <li class="ui-win__row" data-row><span class="ui-win__who">build-doctor.md</span><span class="ui-win__st" data-st>judgment</span><span class="ui-win__sub">Diagnoses failing builds, returns ranked root causes</span></li>
-          <li class="ui-win__row" data-row><span class="ui-win__who">code-explorer.md</span><span class="ui-win__st" data-st>routine</span><span class="ui-win__sub">Locates code, returns conclusions with path:line references</span></li>
-          <li class="ui-win__row" data-row><span class="ui-win__who">code-reviewer.md</span><span class="ui-win__st" data-st>judgment</span><span class="ui-win__sub">Reviews completed changes against a fixed checklist</span></li>
-          <li class="ui-win__row" data-row><span class="ui-win__who">codemod-runner.md</span><span class="ui-win__st" data-st>mundane</span><span class="ui-win__sub">Applies one mechanical change across many files</span></li>
-          <li class="ui-win__row" data-row><span class="ui-win__who">fixture-factory-generator.md</span><span class="ui-win__st" data-st>routine</span><span class="ui-win__sub">Generates factories, seeders and typed fixtures</span></li>
-          <li class="ui-win__row" data-row><span class="ui-win__who">general-purpose.md</span><span class="ui-win__st" data-st>judgment</span><span class="ui-win__sub">Research, search and multi-step tasks when no narrow role fits</span></li>
-          <li class="ui-win__row" data-row><span class="ui-win__who">lint-static-analysis-fixer.md</span><span class="ui-win__st" data-st>mundane</span><span class="ui-win__sub">Runs formatters and linters, applies only their automatic fixes</span></li>
-          <li class="ui-win__row" data-row><span class="ui-win__who">phase-executor.md</span><span class="ui-win__st" data-st>interpreting</span><span class="ui-win__sub">Executes exactly one phase of an approved plan</span></li>
-          <li class="ui-win__row" data-row><span class="ui-win__who">refactoring-applier.md</span><span class="ui-win__st" data-st>routine</span><span class="ui-win__sub">Applies refactoring specs exactly as written</span></li>
-          <li class="ui-win__row" data-row><span class="ui-win__who">refactoring-finder.md</span><span class="ui-win__st" data-st>judgment</span><span class="ui-win__sub">Finds reusable helpers, returns ranked refactoring specs</span></li>
-          <li class="ui-win__row" data-row><span class="ui-win__who">security-auditor.md</span><span class="ui-win__st" data-st>judgment</span><span class="ui-win__sub">Reports exploitable flaws as testable claims with evidence</span></li>
-          <li class="ui-win__row" data-row><span class="ui-win__who">test-runner.md</span><span class="ui-win__st" data-st>interpreting</span><span class="ui-win__sub">Runs tests or coverage, reports grouped results</span></li>
-                </ul></div></div></div></div></div></div>
+          <div class="panel" role="img" aria-label="A small planning run, left to right: the request Add multitenancy, the Multitenancy Plan made by the planning-implementations skill, the orchestrating-plans skill, four phase-executor subagents at work, and the on-demand support block."><div class="stage stage--fade-r"><div class="pl-mini at-corner" style="--ax:16px;--ay:0px" aria-hidden="true">
+            <span class="pm pm--ask"><span class="pm__mono">&gt; Add multitenancy</span></span>
+            <i class="pm-link"></i>
+            <span class="pm"><b>Multitenancy Plan</b><span class="pm__mono">planning-implementations</span></span>
+            <i class="pm-link"></i>
+            <span class="pm"><b>Run the plan</b><span class="pm__mono">orchestrating-plans</span></span>
+            <i class="pm-link"></i>
+            <span class="pm-col">
+              <span class="pm pm--exec is-done"><i class="pl-check"></i><span class="pm__mono">phase-executor</span></span>
+              <span class="pm pm--exec is-work" style="--d:0s"><i class="pl-spin"></i><span class="pm__mono">phase-executor</span></span>
+              <span class="pm pm--exec is-work" style="--d:.6s"><i class="pl-spin"></i><span class="pm__mono">phase-executor</span></span>
+              <span class="pm pm--exec is-wait"><i class="pl-wait"></i><span class="pm__mono">phase-executor</span></span>
+            </span>
+            <i class="pm-link"></i>
+            <span class="pm pm--sup"><b>On-demand support</b><span class="pm__mono">build-doctor, test-runner, code-reviewer</span></span>
+          </div></div></div>
           <p class="t-small muted card__foot">MIT license</p>
         </article>
         <article class="card card--row card--open span-4">
           <h3><a class="link" href="https://github.com/AgenticWires/SkillsReferences">SkillsReferences<span class="sr-only"> on GitHub</span></a></h3>
           <p>Create and update skills with documented optimizations.</p>
           <p>Orchestrate audits its definitions against 31 rules drawn from 44 sources.</p>
-          <div class="panel" role="img" aria-label="Six rules for skills, all checked: Frontmatter holds only the allowed fields. Says what the skill does and when to use it. The body stays under 500 lines. Detail for some tasks loads on demand from references. Keeps only what the model would get wrong. A default, not a menu."><div class="stage stage--fade-b"><div class="at-corner at-mid fit" style="--fit-max:380px;--ax:16px;--ay:24px"><div class="ui ui-panel ui-checks" data-ui="checklist" data-ui-still>
+          <div class="panel" role="img" aria-label="A skill's rules as a to-do list that an agent works through: three are checked, the fourth is in progress, and four more wait. Frontmatter holds only the allowed fields. Says what the skill does and when to use it. The body stays under 500 lines. Detail for some tasks loads on demand from references, in progress. Keeps only what the model would get wrong. A default, not a menu. One term per concept. Every path the body mentions exists."><div class="stage stage--fade-b"><div class="at-corner at-mid fit" style="--fit-max:380px;--ax:16px;--ay:24px"><div class="ui ui-panel ui-checks" data-ui-still>
                   <div class="ui-checks__head"><div class="ui-title">Skills: rules</div></div>
                   <ul class="ui-checks__list">
                     <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Frontmatter holds only the allowed fields.</span></li>
                     <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Says what the skill does and when to use it.</span></li>
                     <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">The body stays under 500 lines.</span></li>
-                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Detail for some tasks loads on demand from references.</span></li>
-                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Keeps only what the model would get wrong.</span></li>
-                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">A default, not a menu.</span></li>
+                    <li class="ui-check is-working"><span class="ui-check__box"><i class="pl-spin"></i></span><span class="ui-check__label">Detail for some tasks loads on demand from references.</span></li>
+                    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Keeps only what the model would get wrong.</span></li>
+                    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">A default, not a menu.</span></li>
+                    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">One term per concept.</span></li>
+                    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Every path the body mentions exists.</span></li>
                   </ul>
                 </div></div></div></div>
         </article>
@@ -326,9 +330,49 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="pipeline-h">The plan pipeline, step by step</h2>
-        <p>The planning-implementations skill creates a plan and saves it. The orchestrating-plans skill dispatches one phase at a time, each to a phase-executor subagent, with build-doctor, test-runner and code-reviewer called on demand.</p>
+        <p>One real request, followed through. The planning-implementations skill turns it into a saved plan. The orchestrating-plans skill orders the phases by dependency and gives each to its own phase-executor, so phases that do not depend on each other run together. build-doctor, test-runner and code-reviewer are called when a phase needs them.</p>
       </div>
-      <div class="panel pipeline"><div class="dg" data-diagram data-dg-still><script type="application/json">{"layout":"free","alt":"The planning-implementations skill creates and saves a plan. The orchestrating-plans skill gives one phase at a time to each phase-executor subagent. build-doctor, test-runner and code-reviewer are called on demand.","motion":{"cycle":3.2},"nodes":[{"id":"plan-skill","label":"planning-implementations","kind":"card","kindCompact":"card","sub":"skill","at":[0.5,0.07],"atCompact":[0.5,0.07]},{"id":"c1","label":"creates and persists","kind":"chip","at":[0.5,0.19],"atCompact":[0.5,0.19]},{"id":"plan","label":"plan","icon":"ui:file-text","at":[0.5,0.31],"atCompact":[0.5,0.31]},{"id":"orch","label":"orchestrating-plans","kind":"card","kindCompact":"card","sub":"skill","at":[0.5,0.43],"atCompact":[0.5,0.43]},{"id":"c2","label":"dispatches one phase each","kind":"chip","at":[0.5,0.55],"atCompact":[0.5,0.55]},{"id":"exec","label":"phase-executor","kind":"card","kindCompact":"card","sub":"subagent","at":[0.5,0.67],"atCompact":[0.5,0.67]},{"id":"c3","label":"called on demand","kind":"chip","at":[0.5,0.79],"atCompact":[0.5,0.79]},{"id":"support","label":"on-demand support","kind":"card","kindCompact":"card","sub":"build-doctor  test-runner  code-reviewer","at":[0.5,0.91],"atCompact":[0.5,0.91]}],"edges":[{"from":"plan-skill","to":"plan"},{"from":"plan","to":"orch"},{"from":"orch","to":"exec"},{"from":"exec","to":"support","idle":true}],"shots":[[["plan-skill>plan"],["plan>orch"],["orch>exec"]]]}</script></div></div>
+      <div class="pl" data-pl>
+        <div class="pl-step pl-step--wide">
+          <button class="pl-node pl-node--ask" type="button" aria-expanded="false" aria-controls="pop-ask"><span class="pl-mono">&gt; Add multitenancy</span></button>
+          <div class="pl-pop" id="pop-ask" role="group" aria-label="About the request" hidden><b>Your request</b><p>Plain words are enough. The planning skill reads the code and decides what the request needs.</p></div>
+        </div>
+        <div class="pl-line" aria-hidden="true"></div>
+        <div class="pl-step pl-step--wide">
+          <button class="pl-node" type="button" aria-expanded="false" aria-controls="pop-plan"><b class="pl-title">Multitenancy Plan</b><span class="pl-mono">skill: planning-implementations</span></button>
+          <div class="pl-pop" id="pop-plan" role="group" aria-label="About the plan" hidden><b>planning-implementations</b><p>Investigates the code once, then writes a dependency-ordered plan: phases, contracts and acceptance criteria. The plan is saved to disk, so any agent can resume it without the chat history.</p></div>
+        </div>
+        <div class="pl-line" aria-hidden="true"></div>
+        <div class="pl-step pl-step--wide">
+          <button class="pl-node" type="button" aria-expanded="false" aria-controls="pop-orch"><b class="pl-title">Run the plan</b><span class="pl-mono">skill: orchestrating-plans</span></button>
+          <div class="pl-pop" id="pop-orch" role="group" aria-label="About the orchestrator" hidden><b>orchestrating-plans</b><p>Reads the whole plan, schedules phases by dependency and gives each one to a phase-executor. It checks every return against the phase's acceptance criteria before the next step, and writes no code itself.</p></div>
+        </div>
+        <div class="pl-bus pl-bus--up" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <ul class="pl-exec">
+          <li class="pl-step">
+            <button class="pl-node pl-node--exec is-done" type="button" aria-expanded="false" aria-controls="pop-p1"><b class="pl-title">Tenant migrations</b><span class="pl-mono">subagent: phase-executor</span><span class="pl-state"><i class="pl-check"></i>Done</span></button>
+            <div class="pl-pop" id="pop-p1" role="group" aria-label="About phase 1" hidden><b>Phase 1: tenant migrations</b><p>Adds the tenants table and a tenant_id column to every tenant-owned table. It starts first because the other phases need these columns.</p><p>A phase-executor does exactly one phase, with the whole plan as context. It keeps a manifest, so an interrupted run resumes at the exact step, and it never commits.</p></div>
+          </li>
+          <li class="pl-step">
+            <button class="pl-node pl-node--exec is-work" type="button" aria-expanded="false" aria-controls="pop-p2" style="--d:0s"><b class="pl-title">Model scoping</b><span class="pl-mono">subagent: phase-executor</span><span class="pl-state"><i class="pl-spin"></i>Working</span><span class="pl-bar"><i></i></span></button>
+            <div class="pl-pop" id="pop-p2" role="group" aria-label="About phase 2" hidden><b>Phase 2: model scoping</b><p>Makes every model query stay inside the current tenant. It runs at the same time as phase 3, because neither needs the other's files.</p></div>
+          </li>
+          <li class="pl-step">
+            <button class="pl-node pl-node--exec is-work" type="button" aria-expanded="false" aria-controls="pop-p3" style="--d:.7s"><b class="pl-title">Routes and middleware</b><span class="pl-mono">subagent: phase-executor</span><span class="pl-state"><i class="pl-spin"></i>Working</span><span class="pl-bar"><i></i></span></button>
+            <div class="pl-pop" id="pop-p3" role="group" aria-label="About phase 3" hidden><b>Phase 3: routes and middleware</b><p>Resolves the tenant from the request and puts it on every route. A route left outside this phase would be the one that leaks data, so its acceptance criteria list them all.</p></div>
+          </li>
+          <li class="pl-step">
+            <button class="pl-node pl-node--exec is-wait" type="button" aria-expanded="false" aria-controls="pop-p4"><b class="pl-title">Isolation tests</b><span class="pl-mono">subagent: phase-executor</span><span class="pl-state"><i class="pl-wait"></i>Waits for 2 and 3</span></button>
+            <div class="pl-pop" id="pop-p4" role="group" aria-label="About phase 4" hidden><b>Phase 4: isolation tests</b><p>Proves that one tenant cannot read another's rows. It waits for phases 2 and 3 because it tests their result.</p></div>
+          </li>
+        </ul>
+        <div class="pl-bus pl-bus--down" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="pl-step pl-step--wide">
+          <button class="pl-node pl-node--sup" type="button" aria-expanded="false" aria-controls="pop-sup"><b class="pl-title">On-demand support</b><span class="pl-mono">build-doctor, test-runner, code-reviewer</span></button>
+          <div class="pl-pop pl-pop--up" id="pop-sup" role="group" aria-label="About the support agents" hidden><b>Called when a phase needs them</b><p>build-doctor finds why a build fails. test-runner runs the tests and groups the failures by cause. code-reviewer checks a finished change against a fixed checklist. Each starts in a clean context and returns a short report.</p></div>
+        </div>
+        <p class="pl-hint t-small muted">Select a step to see what it does.</p>
+      </div>
     </div>
   </section>
 
@@ -336,6 +380,51 @@
     <div class="wrap">
       <h2 id="statement-h" class="statement__type" data-dollars>Pay for the work, not the conversation.</h2>
       <p class="statement__sub">Each task goes to the narrowest subagent in a fresh context, so you only spend tokens on the role that does the job.</p>
+    </div>
+  </section>
+  <section class="section" id="compare" aria-labelledby="compare-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="compare-h">One request, two ways to run it</h2>
+        <p>The request is “Add multitenancy” to a Laravel app with 40 tables. Times, tokens and prices are rounded and made up from the way such runs go. They are an illustration, not a benchmark.</p>
+      </div>
+      <div class="grid cmp-grid" data-cmp>
+        <article class="cmp cmp--bad span-6">
+          <header class="cmp__head"><h3>One long conversation</h3><p class="t-small muted">No plan. One agent keeps every file, every decision and every test log in its context.</p></header>
+          <ol class="cmp__log">
+            <li><time>09:00</time><span>Reads 60 files to learn the app.</span><em>38k</em></li>
+            <li><time>09:12</time><span>Starts editing models and migrations in the same chat.</span><em>95k</em></li>
+            <li class="is-bad"><time>09:31</time><span>The context fills and is compacted. The choice of a <code>tenant_id</code> column is forgotten.</span><em>168k</em></li>
+            <li><time>09:48</time><span>Scopes the models a second way, in half of them.</span><em>210k</em></li>
+            <li><time>10:20</time><span>41 tests fail. Fix, re-read the repository, fix again.</span><em>290k</em></li>
+            <li class="is-bad"><time>10:55</time><span>Done. Three routes are left unscoped; a review finds them a week later.</span><em>310k</em></li>
+          </ol>
+          <div class="cmp__lanes" role="img" aria-label="One bar from minute 0 to minute 115 on a scale of 120 minutes, turning red as the context fills.">
+            <div class="cmp__lane"><i class="cmp__bar cmp__bar--ctx" style="--l:0%;--w:96%"></i><i class="cmp__tick" style="--l:26%"></i></div>
+            <div class="cmp__axis"><span>0</span><span>1 h</span><span>2 h</span></div>
+          </div>
+          <dl class="cmp__sum"><div><dt>Time</dt><dd>1 h 55</dd></div><div><dt>Tokens read</dt><dd>2.1M</dd></div><div><dt>Cost</dt><dd>$16</dd></div></dl>
+          <p class="t-small muted">Every turn pays for the whole history, on the most capable model, whatever the step.</p>
+        </article>
+        <article class="cmp cmp--good span-6">
+          <header class="cmp__head"><h3>A plan, then subagents</h3><p class="t-small muted">The plan is saved once. Each phase starts in a fresh context with only what it needs.</p></header>
+          <ol class="cmp__log">
+            <li><time>09:00</time><span><code>planning-implementations</code> reads the code once and saves a four-phase plan.</span><em>40k</em></li>
+            <li><time>09:06</time><span>Phase 1, tenant migrations, on a small model.</span><em>18k</em></li>
+            <li><time>09:12</time><span>Phases 2 and 3, scoping and routes, run together in two contexts.</span><em>2 × 30k</em></li>
+            <li><time>09:30</time><span>Phase 4, isolation tests. <code>test-runner</code> reports two failures, one phase-executor fixes them.</span><em>25k</em></li>
+            <li class="is-good"><time>09:41</time><span><code>code-reviewer</code> finds one unscoped route. It is fixed before anything is committed.</span><em>20k</em></li>
+          </ol>
+          <div class="cmp__lanes" role="img" aria-label="On the same scale: the plan to minute 6, phase 1 to minute 12, phases 2 and 3 side by side from minute 12 to 30 and 26, then phase 4 and the review, ending at minute 41.">
+            <div class="cmp__lane"><i class="cmp__bar" style="--l:0%;--w:5%;--n:0"></i><i class="cmp__bar" style="--l:5%;--w:5%;--n:1"></i><i class="cmp__bar" style="--l:25%;--w:6.7%;--n:4"></i><i class="cmp__bar cmp__bar--rev" style="--l:31.7%;--w:2.5%;--n:5"></i></div>
+            <div class="cmp__lane"><i class="cmp__bar" style="--l:10%;--w:15%;--n:2"></i></div>
+            <div class="cmp__lane"><i class="cmp__bar" style="--l:10%;--w:11.7%;--n:3"></i></div>
+            <div class="cmp__axis"><span>0</span><span>1 h</span><span>2 h</span></div>
+          </div>
+          <dl class="cmp__sum"><div><dt>Time</dt><dd>41 min</dd></div><div><dt>Tokens read</dt><dd>0.6M</dd></div><div><dt>Cost</dt><dd>$2.50</dd></div></dl>
+          <p class="t-small muted">Each phase pays for its own context, and a small model takes the routine ones.</p>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -356,7 +445,7 @@
           <div class="panel"><div class="stage"><div class="at-corner fit" style="--fit-max:none;--ax:24px;--ay:24px"><div class="ui ui-panel cmd"><pre class="cmd__pre"><code>curl -fsSL https://raw.githubusercontent.com/<wbr>AgenticWires/<wbr>Orchestrate/<wbr>1.x/<wbr>install-agents.sh | sh</code></pre><button class="cmd__copy" type="button" data-copy="subagents" aria-label="Copy the subagents command"><svg class="i-copy" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 3.5v-.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><svg class="i-done" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m3.5 8.4 3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></div></div>
           <p>The script copies <code>agents/</code> into <code>~/.agents/agents</code> and overwrites the installed files without asking. Read it first; <code>--dry-run</code> shows what would change.</p>
           <p class="install-note">Subagent definitions need translating into whatever your harness records, so ask your agent to adapt them.</p>
-          <div class="panel panel--prompt"><div class="stage"><div class="at-corner fit" style="--fit-max:none;--ax:24px;--ay:24px"><div class="ui ui-panel cmd"><pre class="cmd__pre"><code>Read the subagent definitions in ~/.agents/agents. Translate each one into the format my harness records for subagents, and save them where my harness looks for them. Keep every role and its complexity tier. When you finish, report what you changed.</code></pre><button class="cmd__copy" type="button" data-copy="adapt" aria-label="Copy the adaptation prompt"><svg class="i-copy" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 3.5v-.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><svg class="i-done" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m3.5 8.4 3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></div></div>
+          <div class="promptbox stage"><div class="ui ui-panel cmd"><pre class="cmd__pre"><code>Read the subagent definitions in ~/.agents/agents. Translate each one into the format my harness records for subagents, and save them where my harness looks for them. Keep every role and its complexity tier. When you finish, report what you changed.</code></pre><button class="cmd__copy" type="button" data-copy="adapt" aria-label="Copy the adaptation prompt"><svg class="i-copy" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 3.5v-.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><svg class="i-done" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m3.5 8.4 3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
         </article>
       </div>
       <p class="copy-status" id="copy-status" role="status"></p>
