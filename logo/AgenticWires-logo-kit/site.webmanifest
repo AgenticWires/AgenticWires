@@ -1,0 +1,25 @@
+{
+  "name": "AgenticWires",
+  "short_name": "AgenticWires",
+  "icons": [
+    {
+      "src": "png/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "png/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "png/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "theme_color": "#c2571b",
+  "background_color": "#0d1117",
+  "display": "standalone"
+}
