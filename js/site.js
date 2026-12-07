@@ -180,3 +180,4 @@ lineUp();
 addEventListener('resize', lineUp);
 addEventListener('load', lineUp);
 document.fonts?.ready.then(lineUp);
+

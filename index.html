@@ -60,9 +60,6 @@
 <script>try{var m=localStorage.getItem('agenticwires.mode.v1');if(m==='dark'||m==='light')document.documentElement.dataset.mode=m}catch(e){}</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="assets/moments/moments.js">
-<link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/liquid-type/moment.js">
 </head>
 <body>
 <!-- type: software
@@ -80,38 +77,57 @@
         <div class="nav__menu">
           <div class="wrap grid">
             <a class="menu-card span-4" href="https://github.com/AgenticWires/Orchestrate">
-              <div class="panel" aria-hidden="true"><div class="stage stage--fade-br"><div class="at-corner fit" style="--fit-max:380px;--ax:24px;--ay:24px">
-                <div class="ui ui-panel ui-win ro" data-ui="window" data-ui-still data-open="none" data-work="none" data-done="none"><div class="ui-win__body"><div class="ui-win__main"><ul class="ui-win__rows">
-                  <li class="ui-win__row" data-row><span class="ui-win__who">build-doctor.md</span><span class="ui-win__st" data-st>judgment</span><span class="ui-win__sub">Diagnoses failing builds, returns ranked root causes</span></li>
-          <li class="ui-win__row" data-row><span class="ui-win__who">code-explorer.md</span><span class="ui-win__st" data-st>routine</span><span class="ui-win__sub">Locates code, returns conclusions with path:line references</span></li>
-          <li class="ui-win__row" data-row><span class="ui-win__who">code-reviewer.md</span><span class="ui-win__st" data-st>judgment</span><span class="ui-win__sub">Reviews completed changes against a fixed checklist</span></li>
-                </ul></div></div></div>
-              </div></div></div>
+          <div class="panel" aria-hidden="true"><div class="stage stage--fade-r"><div class="pl-mini at-corner" style="--ax:24px;--ay:24px" aria-hidden="true">
+            <span class="pm pm--ask"><span class="pm__mono">&gt; Add multitenancy</span></span>
+            <i class="pm-link"></i>
+            <span class="pm"><b>Multitenancy Plan</b><span class="pm__mono">planning-implementations</span></span>
+            <i class="pm-link"></i>
+            <span class="pm"><b>Run the plan</b><span class="pm__mono">orchestrating-plans</span></span>
+            <i class="pm-link"></i>
+            <span class="pm-col">
+              <span class="pm pm--exec is-done"><i class="pl-check"></i><span class="pm__mono">phase-executor</span></span>
+              <span class="pm pm--exec is-work" style="--d:0s"><i class="pl-spin"></i><span class="pm__mono">phase-executor</span></span>
+              <span class="pm pm--exec is-work" style="--d:.6s"><i class="pl-spin"></i><span class="pm__mono">phase-executor</span></span>
+              <span class="pm pm--exec is-wait"><i class="pl-wait"></i><span class="pm__mono">phase-executor</span></span>
+            </span>
+            <i class="pm-link"></i>
+            <span class="pm pm--sup"><b>On-demand support</b><span class="pm__mono">build-doctor, test-runner, code-reviewer</span></span>
+          </div></div></div>
               <span class="t-card">Orchestrate<span class="sr-only"> on GitHub</span></span>
               <span class="t-small muted">Create plans, orchestrate execution, save tokens.</span>
             </a>
             <a class="menu-card span-4" href="https://github.com/AgenticWires/SkillsReferences">
-              <div class="panel" aria-hidden="true"><div class="stage stage--fade-br"><div class="at-corner fit" style="--fit-max:380px;--ax:24px;--ay:24px">
-                <div class="ui ui-panel ui-checks" data-ui-still>
-                  <div class="ui-checks__head"><div class="ui-title">Skills: format</div></div>
+          <div class="panel" aria-hidden="true"><div class="stage stage--fade-b"><div class="at-corner at-mid fit" style="--fit-max:380px;--ax:24px;--ay:24px"><div class="ui ui-panel ui-checks" data-ui-still>
+                  <div class="ui-checks__head"><div class="ui-title">Skills: rules</div></div>
                   <ul class="ui-checks__list">
-                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Frontmatter holds only name, description, license, compatibility, metadata, allowed-tools.</span></li>
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Frontmatter holds only the allowed fields.</span></li>
                     <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Says what the skill does and when to use it.</span></li>
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">The body stays under 500 lines.</span></li>
+                    <li class="ui-check is-working"><span class="ui-check__box"><i class="pl-spin"></i></span><span class="ui-check__label">Detail for some tasks loads on demand from references.</span></li>
+                    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Keeps only what the model would get wrong.</span></li>
+                    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">A default, not a menu.</span></li>
+                    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">One term per concept.</span></li>
+                    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Every path the body mentions exists.</span></li>
                   </ul>
-                </div>
-              </div></div></div>
+                </div></div></div></div>
               <span class="t-card">SkillsReferences<span class="sr-only"> on GitHub</span></span>
               <span class="t-small muted">Rules for skills, each with its sources.</span>
             </a>
             <a class="menu-card span-4" href="https://github.com/AgenticWires/ExpressiveCode">
-              <div class="panel" aria-hidden="true"><div class="stage stage--fade-br"><div class="at-corner fit" style="--fit-max:380px;--ax:24px;--ay:24px">
-                <div class="ui ui-panel ui-code" data-ui="code" data-ui-still>
-                  <div class="ui-code__tabs"><span class="ui-code__tab is-on"><i class="ui-code__lang">JS</i>rows.js</span><span class="ui-spacer"></span></div>
-                  <pre class="ui-code__pre"><code><span class="ui-code__ln" data-n="1"><span class="k">const</span> a = list.<span class="f">map</span>(f);</span>
-<span class="ui-code__ln is-mark" data-n="2"><span class="k">const</span> n = <span class="f">sum</span>(a);</span></code></pre>
-                  <div class="ui-code__hint" data-code-hint><span class="ui-dot"></span><span data-code-text>Two lines, one idea each.</span></div>
-                </div>
-              </div></div></div>
+          <div class="panel" aria-hidden="true"><div class="stage"><div class="at-corner at-mid fit" style="--fit-max:380px;--ax:24px;--ay:24px"><div class="ui ui-panel ui-code" data-ui="code" data-ui-still>
+                  <div class="ui-code__tabs"><span class="ui-code__tab is-on"><i class="ui-code__lang">JS</i>names.js</span><span class="ui-spacer"></span></div>
+                  <pre class="ui-code__pre"><code><span class="ui-code__ln is-del" data-n="1"><span class="k">const</span> f = (u) =&gt; {</span>
+<span class="ui-code__ln is-del" data-n="2">  <span class="k">if</span> (u.isActive) {</span>
+<span class="ui-code__ln is-del" data-n="3">    <span class="k">return</span> u.name;</span>
+<span class="ui-code__ln is-del" data-n="4">  } <span class="k">else</span> {</span>
+<span class="ui-code__ln is-del" data-n="5">    <span class="k">return</span> <span class="k">null</span>;</span>
+<span class="ui-code__ln is-del" data-n="6">  }</span>
+<span class="ui-code__ln is-del" data-n="7">};</span>
+<span class="ui-code__ln is-add" data-n="8"><span class="k">function</span> <span class="f">getActiveName</span>(user) {</span>
+<span class="ui-code__ln is-add" data-n="9">  <span class="k">if</span> (!user.isActive) <span class="k">return</span> <span class="k">null</span>;</span>
+<span class="ui-code__ln is-add" data-n="10">  <span class="k">return</span> user.name;</span>
+<span class="ui-code__ln is-add" data-n="11">}</span></code></pre>
+                </div></div></div></div>
               <span class="t-card">ExpressiveCode<span class="sr-only"> on GitHub</span></span>
               <span class="t-small muted">Write and refactor code as expressive lines.</span>
             </a>
@@ -143,11 +159,11 @@
 </header>
 
 <main id="top">
-  <section class="hero hero--split bg-field bg-bleed" data-enter aria-labelledby="hero-h">
+  <section class="hero hero--split bg-field bg-bleed" aria-labelledby="hero-h">
     <div class="wrap">
       <div class="hero-text grid hero__grid">
         <div class="hero__text span-5">
-          <h1 id="hero-h" data-moment="liquid-type">Agent skills and subagents for developers</h1>
+          <h1 id="hero-h">Agent skills and subagents for developers</h1>
           <p class="hero__lead">Orchestrate gives your agent 12 subagents and 10 skills to orchestrate software work with fewer tokens spent. It runs on agent harnesses such as Claude, Codex, Cursor, OpenRouter and ZCode.</p>
           <div class="btn-row"><a class="btn btn--primary" href="#install">Add Orchestrate to your agent</a><a class="btn btn--secondary" href="#featured">See the repositories</a></div>
         </div>
