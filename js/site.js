@@ -155,3 +155,28 @@ if (code && !calm.matches) {
   new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { o.disconnect(); play(); } }, { threshold: 0.6 }).observe(code);
   code.closest('.card').addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') play(); });
 }
+
+// ---- the skills file: each rule note sits beside its marked line, never closer than 20px to the box's top or bottom edge, 12px from the next note
+const notes = $('.ui-doc__notes');
+function lineUp() {
+  if (!notes || !matchMedia('(min-width: 1024px)').matches) return notes?.querySelectorAll('.ui-doc__note').forEach((n) => n.style.removeProperty('--t'));
+  const base = notes.getBoundingClientRect().top;
+  let floor = 0;
+  [...notes.children].forEach((n) => {
+    const m = document.querySelector(`.ui-doc__mark[data-n="${n.dataset.for}"]`);
+    const t = Math.max(floor, m.getBoundingClientRect().top - base);
+    n.style.setProperty('--t', `${t}px`);
+    floor = t + n.offsetHeight + 12;
+  });
+  // a note that would pass the bottom edge moves up, so the last one stays 20px inside it
+  let ceil = notes.clientHeight;
+  [...notes.children].reverse().forEach((n) => {
+    const t = Math.min(parseFloat(n.style.getPropertyValue('--t')), ceil - n.offsetHeight);
+    n.style.setProperty('--t', `${t}px`);
+    ceil = t - 12;
+  });
+}
+lineUp();
+addEventListener('resize', lineUp);
+addEventListener('load', lineUp);
+document.fonts?.ready.then(lineUp);

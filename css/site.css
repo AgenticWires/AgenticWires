@@ -223,7 +223,7 @@ html[data-mode="dark"] .logo-dark { display: inline-block; }
 /* ---------------------------------------------------------------- the code card: before (removed) and after (added) in one pane */
 /* the code scales with its box (the longest line is 34 characters), so no line is cut at 1024 or on a phone */
 .repo-cards .panel { container-type: inline-size; }
-.repo-cards .ui-code__pre { padding-block: .6em; font-size: min(12.5px, calc((100cqw - 32px) / 25.4)); line-height: 1.4; }
+.repo-cards .ui-code__pre { padding-block: .6em; font-size: min(12.5px, calc((100cqw - 56px) / 25.4)); line-height: 1.4; }
 .repo-cards .ui-code__ln { padding: 0 1.2em 0 3.4em; }
 .repo-cards .ui-code__ln::before { width: 2.2em; }
 .repo-cards .ui-code__ln.is-del { background: color-mix(in oklab, #d1242f 10%, transparent); }
@@ -514,3 +514,53 @@ footer.closing .footer__col h3 { margin-bottom: var(--s-5); }
   .repo-cards .ui-code.is-armed .ui-code__ln.is-add { opacity: 0; }
   .repo-cards .ui-code.is-play .ui-code__ln.is-add { animation: aw-write 420ms var(--aw-ease) both, aw-glow 900ms var(--aw-ease) both; animation-delay: calc(var(--k, 0) * 220ms); }
 }
+
+/* ---------------------------------------------------------------- featured, three across: rows line up across the cards and the pictures fill the section down to its foot */
+.repo-cards .stage > .at-mid { box-sizing: border-box; padding-block: var(--ay, 24px); }
+.repo-cards .stage > .at-corner { box-sizing: border-box; }
+@media (min-width: 1024px) {
+  #featured > .wrap { display: flex; flex-direction: column; }
+  #featured .repo-cards { flex: 1 1 auto; grid-template-rows: auto auto auto minmax(var(--p-h), 1fr); row-gap: 0; }
+  #featured .repo-cards > .card { display: grid; grid-row: 1 / span 4; grid-template-rows: subgrid; justify-content: stretch; }
+  #featured .repo-cards > .card > * { margin-top: 0; }
+  #featured .repo-cards > .card > p { margin-top: var(--s-3); }
+  #featured .repo-cards > .card > .panel { height: auto; min-height: var(--p-h); flex: none; margin-top: var(--s-5); }
+}
+@media (min-width: 1024px) { #featured .panel { --p-h: 296px; } #featured .repo-cards { padding-bottom: var(--s-6); } }
+
+/* ---------------------------------------------------------------- skills, reworked: nothing is cut, nothing moves
+   Both panes take their full height at every width (no fade, no hidden list); the rule note sits in the margin from 1024 and under the file below it. */
+.app > .app__pane::after { display: none; }
+.app > .app__pane--list { max-height: none; }
+@media (max-width: 1023px) {
+  .app .ui-doc__note { display: block; position: static; width: auto; margin: 0 20px 24px; opacity: 1; translate: none; transform: none; }
+}
+@media (max-width: 639px) {
+  .app.ui { grid-template-rows: auto auto; }
+  .app > .app__pane--list { display: block; }
+  .app > .app__pane + .app__pane { border-top: 1px solid var(--u-line); }
+  .app .ui-doc__page { padding: 16px 16px 20px; }
+  .app .ui-doc__note { margin-inline: 16px; }
+}
+/* the skills frame is as tall as its content, and its section grows with it */
+.app.ui { flex: none; }
+#skills { height: auto; min-height: 0; }
+#pipeline { padding-bottom: var(--s-8); }
+@media (min-width: 640px) and (max-width: 1023px) { #install .install-grid > .card.span-6 { grid-column: 1 / -1; } }
+@media (max-width: 639px) { #featured .panel { --p-h: 300px; } }
+
+/* ---------------------------------------------------------------- skills: four rule notes, all shown, each beside the line it marks
+   From 1024 they sit in the page's right margin, 20px from the box's top, right and bottom edges (js/site.js lines each one up with its mark
+   and keeps the 12px gap between them); below that they follow the file as a stack. */
+.app .ui-doc__mark { background-size: 100% 100%; box-shadow: inset 0 -1.5px 0 var(--u-accent); }
+.app .ui-doc__notes { display: grid; gap: 12px; margin: 0 20px 24px; }
+.app .ui-doc__notes .ui-doc__note { position: static; width: auto; opacity: 1; transform: none; }
+.app .ui-doc__notes .ui-doc__kind { gap: 6px; }
+@media (min-width: 1024px) {
+  .app .ui-doc { position: relative; }
+  .app .ui-doc__notes { position: absolute; top: 20px; right: 20px; bottom: 20px; width: 212px; margin: 0; display: block; }
+  .app .ui-doc__notes .ui-doc__note { position: absolute; left: 0; right: 0; top: var(--t, 0px); }
+}
+@media (max-width: 639px) { .app .ui-doc__notes { margin-inline: 16px; } }
+.app .ui-doc__mark { white-space: normal; }
+.repos-frame .repos > li, .repos-frame .repos > li:first-child, .repos-frame .repos > li:last-child { padding-block: var(--s-5); } /* one padding on every row, first and last included */
